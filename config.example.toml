@@ -29,6 +29,7 @@ name      = "表参道店"
 #   名古屋店 https://reservation.rolexboutique-lexia.jp/nagoya-sakae/reservation
 #   大阪店   https://reservation.rolexboutique-hiltonplaza-osaka.jp/osaka-umeda/reservation
 #   三越伊勢丹 日本橋店 https://reservation.rolexboutique-im.jp/nihombashi/reservation
+#   横浜店(そごう横浜) https://reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation
 start_url = "https://reservation.rolexboutique-omotesando-tokyo.jp/omotesando/reservation/distinction/select"
 
 [reservation]
