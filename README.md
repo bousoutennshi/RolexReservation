@@ -24,7 +24,7 @@ Playwright(実Chrome)でフォームを自動入力し、reCAPTCHA はプロフ�
 | `config.shinjuku.toml` | 新宿店用の設定(金曜17:00) |
 | `config.osaka.toml` | 大阪店(ヒルトンプラザ大阪 梅田)用の設定(金曜13:00デイトナ・予約タイプ4) |
 | `config.nagoya.toml` | 名古屋店(レキシア名古屋栄)用の設定(火曜12:00) |
-| `config.yokohama.toml` | 横浜店(そごう横浜)用の設定(水曜12:00) |
+| `config.yokohama.toml` | 横浜店(そごう横浜)用の設定(水曜12:00)。**予約リクエスト受付終了のため現在は使用停止** |
 | `config.nihombashi.toml` | 三越伊勢丹 日本橋店用の設定(金曜13:00)。**予約サービス休止中のため現在は使用停止** |
 | `run.sh` | launchd/手動実行のラッパー |
 | `com.user.rolexreservation.plist` | 週次スケジュール(LaunchAgent) |
@@ -32,7 +32,7 @@ Playwright(実Chrome)でフォームを自動入力し、reCAPTCHA はプロフ�
 `config*.toml`(`config.example.toml` を除く)と `logs/`、`venv/` は `.gitignore` 済み
 (個人情報・成果物はコミットされません)。
 
-### 複数店舗(表参道 / 銀座並木通り / 新宿 / 大阪 / 名古屋 / 横浜。日本橋は休止中)
+### 複数店舗(表参道 / 銀座並木通り / 新宿 / 大阪 / 名古屋。横浜は受付終了、日本橋は休止中)
 設定ファイルを店舗ごとに分け、`--config` で切り替えます。`[site].start_url` で開始URLを指定。
 表参道と大阪は予約タイプ選択ページを経由し、`[reservation].distinction` で予約タイプを選びます
 (大阪は `4` = 来店予約(コスモグラフ デイトナ))。それ以外は開始URLが直接「来店日選択」ページ
@@ -48,7 +48,9 @@ Playwright(実Chrome)でフォームを自動入力し、reCAPTCHA はプロフ�
 | 新宿店 | `config.shinjuku.toml` | 金曜 17:00(デイトナ枠なし=時間優先) |
 | 大阪店 | `config.osaka.toml` | 金曜 13:00 コスモグラフ デイトナ(予約タイプ4・時間優先) |
 | 名古屋店 | `config.nagoya.toml` | 火曜 12:00(デイトナ枠なし=時間優先) |
+<!-- 受付終了のためコメントアウト(2026-12-24)
 | 横浜店(そごう横浜) | `config.yokohama.toml` | 水曜 12:00(デイトナ枠なし=時間優先。2026-12-02 追加) |
+-->
 <!-- 休止中のためコメントアウト(2026-11-14)
 | 三越伊勢丹 日本橋店 | `config.nihombashi.toml` | 金曜 13:00(デイトナ枠なし=時間優先) |
 -->
@@ -59,10 +61,14 @@ Playwright(実Chrome)でフォームを自動入力し、reCAPTCHA はプロフ�
 ./venv/bin/python reserve.py --config config.shinjuku.toml  # 新宿店(金曜17:00)本番
 ./venv/bin/python reserve.py --config config.osaka.toml     # 大阪店(金曜13:00デイトナ)本番
 ./venv/bin/python reserve.py --config config.nagoya.toml    # 名古屋店(火曜12:00)本番
-./venv/bin/python reserve.py --config config.yokohama.toml  # 横浜店(水曜12:00)本番
+# ./venv/bin/python reserve.py --config config.yokohama.toml  # 横浜店(水曜12:00)本番 ※受付終了
 # ./venv/bin/python reserve.py --config config.nihombashi.toml # 三越伊勢丹 日本橋店(金曜13:00)本番 ※休止中
 # 各店とも --dry-date(空き確認・送信なし)/ --no-submit(安全テスト)を付与可能
 ```
+
+> **横浜店(そごう横浜)は 2026年12月20日(日)をもって来店予約リクエストの受付を終了**しました。
+> 2027年1月3日(日)以降は、直接来店した順に店内へ案内されます(再開の案内はなし)。
+> 上の表と実行例はコメントアウトし、`config.yokohama.toml` は再開に備えて残しています。
 
 > **三越伊勢丹 日本橋店は 2026年11月時点で来店予約サービスを休止中**(リクエストフォームのメンテナンスのため。
 > 再開時期は未定)。上の表と実行例はコメントアウトし、`config.nihombashi.toml` は再開に備えて残しています。
@@ -78,7 +84,7 @@ Playwright(実Chrome)でフォームを自動入力し、reCAPTCHA はプロフ�
 > **lexia系(並木通り / 新宿 / 名古屋)は水曜が空き日に出ません**(水曜定休と思われる)。表参道は木曜が
 > 出ません。希望曜日が空き日に無いと `preferred_weekdays` は効かず、最先の空き日にフォールバックします。
 
-> **横浜店(そごう横浜)**はそごう・西武系の別ドメイン(`reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation`)です。
+> (受付終了前の記録)**横浜店(そごう横浜)**はそごう・西武系の別ドメイン(`reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation`)です。
 > 開始URLが直接「来店日選択」ページで、フォームの構成は既存店と同じです。2026-12-02 時点の枠は
 > 毎日 12:00 / 14:00 の2枠で、水曜も空き日に出ます。表参道店(水曜13:00)と同じ水曜を狙うため、
 > 両方当選すると同じ日に重なる点に注意してください。
